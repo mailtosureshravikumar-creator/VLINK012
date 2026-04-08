@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>API Marketplace | Vlink</title>
+    <meta
+      name="description"
+      content="Explore Vlink API marketplace with verification APIs for identity, business authenticity, and compliance workflows."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="marketplace.css" />
+  </head>
+  <body>
+    <div class="page-bg" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="top-strip">
+        <div class="container top-strip-inner">
+          <p>Secure API Platform</p>
+          <p>Email: support@vlinknow.com</p>
+        </div>
+      </div>
+      <div class="container nav-wrap">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">V</span>
+          <span class="brand-name">Vlink</span>
+        </a>
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="nav" id="siteNav">
+          <a href="index.html">Home</a>
+          <div class="nav-item has-dropdown" id="apiDropdown">
+            <a href="marketplace.html" class="dropdown-trigger" aria-expanded="false">API Marketplace</a>
+            <ul class="dropdown-menu" aria-label="API Marketplace list">
+              <li><a href="marketplace.html">API Marketplace Overview</a></li>
+              <li><a href="#pan-gst-link-verification">PAN-GST Link Verification</a></li>
+              <li><a href="#gst-number-search">GST Number Search</a></li>
+              <li><a href="#email-verification">Email Verification</a></li>
+              <li><a href="#name-similarity-match">Name Similarity Match</a></li>
+              <li><a href="#pan-verification">PAN Verification</a></li>
+              <li><a href="#company-name-search">Company Name Search</a></li>
+              <li><a href="#pan-ocr">PAN OCR</a></li>
+              <li><a href="#aadhaar-ocr">Aadhaar OCR</a></li>
+              <li><a href="#udyam-ocr">Udyam OCR</a></li>
+              <li><a href="#gst-certificate-ocr">GST Certificate OCR</a></li>
+            </ul>
+          </div>
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact Us</a>
+          <a class="btn btn-small" href="login.html">Login</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-shell">
+        <div class="container hero">
+          <div class="hero-copy reveal">
+            <p class="eyebrow">API Marketplace</p>
+            <h1>End-to-end verification APIs built for scale and compliance.</h1>
+            <p>
+              Discover our full verification stack across identity checks, business
+              authenticity, document OCR, and financial risk assessment.
+            </p>
+            <div class="hero-cta">
+              <a class="btn" href="contact.html">Request API Demo</a>
+              <a class="btn btn-ghost" href="#integration">View Integration</a>
+            </div>
+          </div>
+          <aside class="hero-panel reveal">
+            <img
+              src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=900&q=80"
+              alt="API and compliance dashboard"
+            />
+            <div class="hero-panel-badge">10+ APIs | 99.9% uptime</div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Verification Catalog</p>
+          <h2>Choose APIs based on your onboarding and risk workflows</h2>
+        </div>
+        <div class="cards cap-grid">
+          <article class="card reveal" id="pan-gst-link-verification">
+            <h3>PAN-GST Link Verification</h3>
+            <p>Validates PAN and GST linkage for identity and business checks.</p>
+          </article>
+          <article class="card reveal" id="gst-number-search">
+            <h3>GST Number Search</h3>
+            <p>Fetches and validates GST registration details for businesses.</p>
+          </article>
+          <article class="card reveal" id="email-verification">
+            <h3>Email Verification</h3>
+            <p>Validates email authenticity to improve data quality and reduce fraud.</p>
+          </article>
+          <article class="card reveal" id="name-similarity-match">
+            <h3>Name Similarity Match</h3>
+            <p>Compares and matches name patterns to reduce mismatch risk.</p>
+          </article>
+          <article class="card reveal" id="pan-verification">
+            <h3>PAN Verification</h3>
+            <p>Verifies PAN details for individuals and entities in real time.</p>
+          </article>
+          <article class="card reveal" id="company-name-search">
+            <h3>Company Name Search</h3>
+            <p>Checks company records to validate legal business identity.</p>
+          </article>
+          <article class="card reveal" id="pan-ocr">
+            <h3>PAN OCR</h3>
+            <p>Extracts structured PAN data from uploaded document images.</p>
+          </article>
+          <article class="card reveal" id="aadhaar-ocr">
+            <h3>Aadhaar OCR</h3>
+            <p>Securely extracts Aadhaar document data for compliant onboarding.</p>
+          </article>
+          <article class="card reveal" id="udyam-ocr">
+            <h3>Udyam OCR</h3>
+            <p>Captures Udyam registration details from document uploads.</p>
+          </article>
+          <article class="card reveal" id="gst-certificate-ocr">
+            <h3>GST Certificate OCR</h3>
+            <p>Extracts GST certificate fields for rapid verification workflows.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="integration" class="section container code-section">
+        <div class="section-head reveal">
+          <p class="eyebrow">Integration Ready</p>
+          <h2>Plug into your existing platform quickly</h2>
+        </div>
+        <div class="code-wrap reveal">
+          <div class="code-tabs" aria-label="Code language tabs">
+            <span class="code-tab active">cURL</span>
+            <span class="code-tab">Python</span>
+            <span class="code-tab">JavaScript</span>
+            <span class="code-tab">Java</span>
+            <span class="code-tab">.NET</span>
+          </div>
+          <pre><code>curl --location 'https://api.vlink.com/pan' \
+--header 'Content-Type: application/json' \
+--header 'Authorization: Bearer YOUR_API_KEY' \
+--data '{
+  "document_base64": "base64_encoded_image"
+}'</code></pre>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-wrap">
+        <p>&copy; 2026 Isys Technologies. All rights reserved.</p>
+        <p class="footer-links">Products | FAQ | Privacy Policy | Terms and Conditions</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

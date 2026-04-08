@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | Vlink</title>
+    <meta
+      name="description"
+      content="Vlink dashboard for API overview, usage insights, and quick actions."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+  <body class="dashboard-page">
+    <div id="scroll-progress" aria-hidden="true"></div>
+    <div class="page-bg" aria-hidden="true"></div>
+
+    <header class="dashboard-header">
+      <div class="container dashboard-header-inner">
+        <a class="dashboard-logo" href="dashboard.html" aria-label="Vlink Dashboard Home">
+          <span class="dashboard-logo-mark">V</span>
+          <span class="dashboard-logo-text">Link</span>
+        </a>
+        <div class="dashboard-user" role="button" aria-label="User account menu" tabindex="0">
+          <span class="dashboard-user-icon" aria-hidden="true">&#128100;</span>
+          <span class="dashboard-user-email" id="dashboardUserDisplay">User</span>
+          <span class="dashboard-user-caret" aria-hidden="true">&#9662;</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section dashboard-section">
+        <div class="container">
+          <article class="dashboard-hero reveal">
+            <div>
+              <p class="dashboard-hero-title">
+                &#8987; Welcome, <span id="dashboardUserName">User</span>
+              </p>
+              <p class="dashboard-hero-subtitle">
+                Test, manage, and monitor your APIs across multiple environments
+              </p>
+            </div>
+            <aside class="dashboard-hero-count" aria-label="Available APIs summary">
+              <strong data-count="11">11</strong>
+              <span>Available APIs</span>
+            </aside>
+          </article>
+        </div>
+
+        <div class="container dashboard-stats-row">
+          <div class="dashboard-stats">
+            <article class="dashboard-stat-card reveal">
+              <p class="dashboard-stat-icon" aria-hidden="true">&#128451;</p>
+              <h3 data-count="11">11</h3>
+              <p>Total APIs</p>
+            </article>
+            <article class="dashboard-stat-card reveal">
+              <p class="dashboard-stat-icon dashboard-stat-icon-pink" aria-hidden="true">&#127991;</p>
+              <h3 data-count="2">2</h3>
+              <p>Categories</p>
+            </article>
+            <article class="dashboard-stat-card reveal">
+              <p class="dashboard-stat-icon dashboard-stat-icon-sky" aria-hidden="true">&#9729;</p>
+              <h3 data-count="2">2</h3>
+              <p>Environments</p>
+            </article>
+            <article class="dashboard-stat-card reveal">
+              <p class="dashboard-stat-icon dashboard-stat-icon-rose" aria-hidden="true">&#9889;</p>
+              <h3><span class="dashboard-live-indicator" aria-hidden="true"></span>Real-time</h3>
+              <p>Testing</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="container dashboard-main-grid">
+          <aside class="dashboard-sidebar reveal" aria-label="API endpoint list">
+            <h3>API Endpoints</h3>
+            <ul class="dashboard-api-list">
+              <li><span>PAN-GST Link Verification</span><span class="post-btn-group"><button class="post-btn post-btn-post">POST</button><button class="post-btn post-btn-verify">Verification</button></span></li>
+              <li><span>GST Number Search</span><span class="post-btn-group"><button class="post-btn post-btn-post">POST</button><button class="post-btn post-btn-verify">Verification</button></span></li>
+              <li><span>Email Verification</span><span class="post-btn-group"><button class="post-btn post-btn-post">POST</button><button class="post-btn post-btn-verify">Verification</button></span></li>
+              <li><span>Name Similarity Match</span><span class="post-btn-group"><button class="post-btn post-btn-post">POST</button><button class="post-btn post-btn-verify">Verification</button></span></li>
+              <li><span>PAN Verification</span><span class="post-btn-group"><button class="post-btn post-btn-post">POST</button><button class="post-btn post-btn-verify">Verification</button></span></li>
+              <li><span>Company Name Search</span><span class="post-btn-group"><button class="post-btn post-btn-post">POST</button><button class="post-btn post-btn-verify">Verification</button></span></li>
+              <li><span>PAN OCR</span><span class="post-btn-group"><button class="post-btn post-btn-post">POST</button><button class="post-btn post-btn-ocr">OCR</button></span></li>
+              <li><span>Aadhaar OCR</span><span class="post-btn-group"><button class="post-btn post-btn-post">POST</button><button class="post-btn post-btn-ocr">OCR</button></span></li>
+              <li><span>Udyam OCR</span><span class="post-btn-group"><button class="post-btn post-btn-post">POST</button><button class="post-btn post-btn-ocr">OCR</button></span></li>
+              <li><span>GST Certificate OCR</span><span class="post-btn-group"><button class="post-btn post-btn-post">POST</button><button class="post-btn post-btn-ocr">OCR</button></span></li>
+              <li><span>Bank Statement Extraction</span><span class="post-btn-group"><button class="post-btn post-btn-post">POST</button><button class="post-btn post-btn-verify">Verification</button></span></li>
+            </ul>
+          </aside>
+
+          <div class="dashboard-content">
+            <div class="dashboard-empty-state reveal" id="dashboardEmptyState">
+              <div class="dashboard-empty-icon">&#9881;</div>
+              <h2 class="dashboard-empty-title">Ready to Test Your APIs?</h2>
+              <p class="dashboard-empty-desc">Select an API from the sidebar to start testing. Test your APIs across multiple environments, view detailed responses, and analyze performance metrics in real-time.</p>
+
+              <!-- API Details Panel (hidden by default) -->
+              <div class="dashboard-api-details" id="dashboardApiDetails" style="display: none;">
+                <div class="api-details-box">
+                  <button class="api-details-close" type="button" aria-label="Close details">&times;</button>
+                  <h2 class="api-details-name"></h2>
+                  <p class="api-details-description"></p>
+                  <div class="api-details-specs">
+                    <div class="api-detail-item">
+                      <label>Method</label>
+                      <div class="api-detail-value method-badge"></div>
+                    </div>
+                    <div class="api-detail-item">
+                      <label>Path</label>
+                      <div class="api-detail-value path-value"></div>
+                    </div>
+                    <div class="api-detail-item">
+                      <label>Category</label>
+                      <div class="api-detail-value category-badge"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="dashboard-api-cards-section">
+                <h3 class="dashboard-api-cards-heading">Available APIs</h3>
+                <div class="dashboard-api-carousel" id="dashboardApiCarousel" aria-label="Available API slider">
+                  <button class="dashboard-carousel-btn dashboard-carousel-prev" type="button" aria-label="Previous APIs">&#10094;</button>
+                  <div class="dashboard-api-viewport">
+                    <div class="dashboard-api-cards">
+                      <div class="dashboard-api-card">
+                        <p class="api-card-name">PAN–GST Link Verification</p>
+                        <span class="post-btn-group"><button class="post-btn post-btn-post">POST</button><button class="post-btn post-btn-verify">Verification</button></span>
+                      </div>
+                      <div class="dashboard-api-card">
+                        <p class="api-card-name">GST Number Search</p>
+                        <span class="post-btn-group"><button class="post-btn post-btn-post">POST</button><button class="post-btn post-btn-verify">Verification</button></span>
+                      </div>
+                      <div class="dashboard-api-card">
+                        <p class="api-card-name">Email Verification</p>
+                        <span class="post-btn-group"><button class="post-btn post-btn-post">POST</button><button class="post-btn post-btn-verify">Verification</button></span>
+                      </div>
+                      <div class="dashboard-api-card">
+                        <p class="api-card-name">Name Similarity Match</p>
+                        <span class="post-btn-group"><button class="post-btn post-btn-post">POST</button><button class="post-btn post-btn-verify">Verification</button></span>
+                      </div>
+                      <div class="dashboard-api-card">
+                        <p class="api-card-name">PAN Verification</p>
+                        <span class="post-btn-group"><button class="post-btn post-btn-post">POST</button><button class="post-btn post-btn-verify">Verification</button></span>
+                      </div>
+                      <div class="dashboard-api-card">
+                        <p class="api-card-name">Company Name Search</p>
+                        <span class="post-btn-group"><button class="post-btn post-btn-post">POST</button><button class="post-btn post-btn-verify">Verification</button></span>
+                      </div>
+                      <div class="dashboard-api-card">
+                        <p class="api-card-name">PAN OCR</p>
+                        <span class="post-btn-group"><button class="post-btn post-btn-post">POST</button><button class="post-btn post-btn-ocr">OCR</button></span>
+                      </div>
+                      <div class="dashboard-api-card">
+                        <p class="api-card-name">Aadhaar OCR</p>
+                        <span class="post-btn-group"><button class="post-btn post-btn-post">POST</button><button class="post-btn post-btn-ocr">OCR</button></span>
+                      </div>
+                      <div class="dashboard-api-card">
+                        <p class="api-card-name">Udyam OCR</p>
+                        <span class="post-btn-group"><button class="post-btn post-btn-post">POST</button><button class="post-btn post-btn-ocr">OCR</button></span>
+                      </div>
+                      <div class="dashboard-api-card">
+                        <p class="api-card-name">GST Certificate OCR</p>
+                        <span class="post-btn-group"><button class="post-btn post-btn-post">POST</button><button class="post-btn post-btn-ocr">OCR</button></span>
+                      </div>
+                      <div class="dashboard-api-card">
+                        <p class="api-card-name">Bank Statement Extraction</p>
+                        <span class="post-btn-group"><button class="post-btn post-btn-post">POST</button><button class="post-btn post-btn-verify">Verification</button></span>
+                      </div>
+                    </div>
+                  </div>
+                  <button class="dashboard-carousel-btn dashboard-carousel-next" type="button" aria-label="Next APIs">&#10095;</button>
+                </div>
+
+                <div class="dashboard-quick-tips" aria-label="Quick testing tips">
+                  <h3 class="dashboard-quick-tips-heading">Quick Tips</h3>
+                  <div class="dashboard-quick-tips-grid">
+                    <article class="dashboard-tip-card">
+                      <p class="dashboard-tip-title">Multiple Environments</p>
+                      <p>Test across Dev, QA, UAT, and Production</p>
+                    </article>
+                    <article class="dashboard-tip-card">
+                      <p class="dashboard-tip-title">Real-time Results</p>
+                      <p>Get instant responses with performance metrics</p>
+                    </article>
+                    <article class="dashboard-tip-card">
+                      <p class="dashboard-tip-title">Document Upload</p>
+                      <p>Upload images and PDFs for OCR APIs</p>
+                    </article>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-wrap">
+        <p>&copy; 2026 Isys Technologies. All rights reserved.</p>
+        <p class="footer-links">Products | FAQ | Privacy Policy | Terms and Conditions</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

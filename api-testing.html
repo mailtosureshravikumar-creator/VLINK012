@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Testing Results - Vlink</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="api-testing.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-wrap">
+            <a href="dashboard.html" class="site-logo">
+                <strong>Vlink</strong>API
+            </a>
+            <nav class="site-nav" id="siteNav">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="marketplace.html">APIs</a>
+                <a href="contact.html">Demo</a>
+                <a href="dashboard.html" class="nav-active">Dashboard</a>
+                <a href="login.html">Logout</a>
+            </nav>
+            <button id="menuBtn" class="menu-btn" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+            <div id="scroll-progress" class="scroll-progress"></div>
+        </div>
+    </header>
+
+    <main>
+        <section class="api-testing-section">
+            <div class="container api-testing-main-grid">
+                <!-- Sidebar with API List -->
+                <aside class="api-testing-sidebar reveal">
+                    <h3>API Endpoints</h3>
+                    <ul class="api-testing-list">
+                        <li><span>PAN-GST Link Verification</span><span class="post-btn-group"><button class="post-btn post-btn-post">POST</button><button class="post-btn post-btn-verify">Verification</button></span></li>
+                        <li><span>GST Number Search</span><span class="post-btn-group"><button class="post-btn post-btn-post">POST</button><button class="post-btn post-btn-verify">Verification</button></span></li>
+                        <li><span>Email Verification</span><span class="post-btn-group"><button class="post-btn post-btn-post">POST</button><button class="post-btn post-btn-verify">Verification</button></span></li>
+                        <li><span>Name Similarity Match</span><span class="post-btn-group"><button class="post-btn post-btn-post">POST</button><button class="post-btn post-btn-verify">Verification</button></span></li>
+                        <li><span>PAN Verification</span><span class="post-btn-group"><button class="post-btn post-btn-post">POST</button><button class="post-btn post-btn-verify">Verification</button></span></li>
+                        <li><span>Company Name Search</span><span class="post-btn-group"><button class="post-btn post-btn-post">POST</button><button class="post-btn post-btn-verify">Verification</button></span></li>
+                        <li><span>PAN OCR</span><span class="post-btn-group"><button class="post-btn post-btn-post">POST</button><button class="post-btn post-btn-ocr">OCR</button></span></li>
+                        <li><span>Aadhaar OCR</span><span class="post-btn-group"><button class="post-btn post-btn-post">POST</button><button class="post-btn post-btn-ocr">OCR</button></span></li>
+                        <li><span>Udyam OCR</span><span class="post-btn-group"><button class="post-btn post-btn-post">POST</button><button class="post-btn post-btn-ocr">OCR</button></span></li>
+                        <li><span>GST Certificate OCR</span><span class="post-btn-group"><button class="post-btn post-btn-post">POST</button><button class="post-btn post-btn-ocr">OCR</button></span></li>
+                        <li><span>Bank Statement Extraction</span><span class="post-btn-group"><button class="post-btn post-btn-post">POST</button><button class="post-btn post-btn-verify">Verification</button></span></li>
+                    </ul>
+                </aside>
+
+                <!-- Testing Form and Results -->
+                <div class="api-testing-content">
+                    <div class="api-testing-panel api-details-panel reveal">
+                        <h2 class="api-testing-panel-title">API Details</h2>
+                        <h3 class="api-details-name" id="apiDetailsNamePage">GST Number Search</h3>
+                        <p class="api-details-description" id="apiDetailsDescriptionPage">
+                            Fetch complete GST details including legal name, status, and registration type. Perform fast and accurate GST number verification.
+                        </p>
+                        <div class="api-details-specs">
+                            <div class="api-detail-item">
+                                <label>Method</label>
+                                <div class="api-detail-value" id="apiDetailsMethodPage">
+                                    <button class="post-btn post-btn-post" type="button">POST</button>
+                                </div>
+                            </div>
+                            <div class="api-detail-item">
+                                <label>Path</label>
+                                <div class="api-detail-value path-value" id="apiDetailsPathPage">/api/SearchByGst</div>
+                            </div>
+                            <div class="api-detail-item">
+                                <label>Category</label>
+                                <div class="api-detail-value" id="apiDetailsCategoryPage">
+                                    <button class="post-btn post-btn-verify" type="button">Verification</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testing Form Panel -->
+                    <div class="api-testing-panel api-form-panel reveal">
+                        <h2 class="api-testing-panel-title api-form-panel-title">API Testing Interface</h2>
+                        <form class="api-testing-form" id="apiTestingFormPage">
+                            <div class="form-group">
+                                <label class="api-testing-input-label">Input Value</label>
+                                <input type="text" id="apiTestingInput" class="api-input" placeholder="Enter value" required />
+                                <small class="form-hint api-testing-input-hint">Enter the value</small>
+                            </div>
+
+                            <button type="submit" class="api-submit-btn">Execute API</button>
+                            <a href="dashboard.html" class="api-form-dashboard-link">Back to Dashboard</a>
+                        </form>
+                    </div>
+
+                    <!-- Results Panel -->
+                    <div class="api-testing-panel api-results-panel reveal" style="display: none;">
+                        <h2 class="api-testing-panel-title">API Response</h2>
+                        <div class="api-testing-response">
+                            <div class="api-status-success">
+                                <span class="api-status-icon">✓</span>
+                                <span class="api-status-text">Success</span>
+                            </div>
+                            <div class="api-response-details">
+                                <div class="api-response-row">
+                                    <label>Status Code</label>
+                                    <span class="api-status-code">200</span>
+                                </div>
+                                <div class="api-response-row">
+                                    <label>Response Time</label>
+                                    <span class="api-response-time">-</span>
+                                </div>
+                                <div class="api-response-row">
+                                    <label>Data Received</label>
+                                    <span class="api-response-size">-</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="api-response-body">
+                            <h3 class="api-response-title">Response Body</h3>
+                            <pre id="responseBodyPrePage"></pre>
+                        </div>
+                        <div class="api-results-actions">
+                            <button class="api-action-back-btn">← Back to Form</button>
+                            <a href="dashboard.html" class="api-action-dashboard-btn">Back to Dashboard</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+    <footer class="site-footer">
+        <div class="container footer-wrap">
+            <p>&copy; 2026 Isys Technologies. All rights reserved.</p>
+            <p class="footer-links">Products | FAQ | Privacy Policy | Terms and Conditions</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="api-testing.js"></script>
+</body>
+</html>
+

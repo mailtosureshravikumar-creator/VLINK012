@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login | Vlink</title>
+    <meta
+      name="description"
+      content="Login to Vlink API platform for account access, API keys, and verification management."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="login.css" />
+  </head>
+  <body>
+    <div class="page-bg" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="top-strip">
+        <div class="container top-strip-inner">
+          <p>Secure API Platform</p>
+          <p>Email: support@vlinknow.com</p>
+        </div>
+      </div>
+      <div class="container nav-wrap">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">V</span>
+          <span class="brand-name">Vlink</span>
+        </a>
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="nav" id="siteNav">
+          <a href="index.html">Home</a>
+          <div class="nav-item has-dropdown" id="apiDropdown">
+            <a href="marketplace.html" class="dropdown-trigger" aria-expanded="false">API Marketplace</a>
+            <ul class="dropdown-menu" aria-label="API Marketplace list">
+              <li><a href="marketplace.html">API Marketplace Overview</a></li>
+              <li><a href="marketplace.html#pan-gst-link-verification">PAN-GST Link Verification</a></li>
+              <li><a href="marketplace.html#gst-number-search">GST Number Search</a></li>
+              <li><a href="marketplace.html#email-verification">Email Verification</a></li>
+              <li><a href="marketplace.html#name-similarity-match">Name Similarity Match</a></li>
+              <li><a href="marketplace.html#pan-verification">PAN Verification</a></li>
+              <li><a href="marketplace.html#company-name-search">Company Name Search</a></li>
+              <li><a href="marketplace.html#pan-ocr">PAN OCR</a></li>
+              <li><a href="marketplace.html#aadhaar-ocr">Aadhaar OCR</a></li>
+              <li><a href="marketplace.html#udyam-ocr">Udyam OCR</a></li>
+              <li><a href="marketplace.html#gst-certificate-ocr">GST Certificate OCR</a></li>
+            </ul>
+          </div>
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact Us</a>
+          <a class="btn btn-small" href="login.html">Login</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="auth-main">
+      <section class="section container auth-wrap">
+        <article class="card auth-card reveal">
+          <p class="eyebrow">Account Login</p>
+          <h2>Access your Vlink API Console</h2>
+          <form class="contact-form" id="loginForm" action="#" method="post">
+            <label for="login-name">Name</label>
+            <input id="login-name" name="name" type="text" placeholder="Enter your name" required />
+
+            <label for="login-email">Email or Mobile Number</label>
+            <input id="login-email" name="identifier" type="text" placeholder="Email or mobile number" required />
+
+            <label for="login-password">Password</label>
+            <input id="login-password" name="password" type="password" placeholder="Enter password" required />
+
+            <button class="btn" type="submit">Sign In</button>
+          </form>
+          <p class="auth-help">Need access? <a href="contact.html">Contact our team</a>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-wrap">
+        <p>&copy; 2026 Isys Technologies. All rights reserved.</p>
+        <p class="footer-links">Products | FAQ | Privacy Policy | Terms and Conditions</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

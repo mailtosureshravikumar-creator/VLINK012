@@ -1,0 +1,688 @@
+/* ── Common Styles ──────────────────────────────── */
+:root {
+  --bg: #eef1f7;
+  --ink: #0f1c43;
+  --muted: #5e6985;
+  --brand: #1e2c7d;
+  --brand-2: #263d9f;
+  --accent: #f38b1f;
+  --surface: #ffffff;
+  --line: rgba(15, 28, 67, 0.12);
+  --shadow: 0 18px 40px rgba(15, 28, 67, 0.18);
+  --radius: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+h1,
+h2,
+h3,
+.brand {
+  font-family: "Manrope", sans-serif;
+  line-height: 1.15;
+  margin: 0;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+p {
+  margin: 0;
+}
+
+.container {
+  width: min(1160px, 92vw);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ── Header ────────────────────────────────────── */
+.site-header {
+  background: var(--surface);
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(15, 28, 67, 0.08);
+}
+
+.header-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.site-logo {
+  font-family: "Manrope", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--brand);
+  white-space: nowrap;
+}
+
+.site-logo strong {
+  color: var(--accent);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex: 1;
+}
+
+.site-nav a {
+  font-size: 0.9rem;
+  color: var(--muted);
+  transition: color 0.2s ease;
+  position: relative;
+}
+
+.site-nav a:hover {
+  color: var(--brand);
+}
+
+.site-nav a.nav-active {
+  color: var(--brand);
+  font-weight: 600;
+}
+
+.menu-btn {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.menu-btn span {
+  width: 24px;
+  height: 2px;
+  background: var(--ink);
+  transition: all 0.3s ease;
+}
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--brand), var(--accent));
+  width: 0;
+  z-index: 1001;
+}
+
+/* ── Footer ────────────────────────────────────── */
+.site-footer {
+  background: var(--ink);
+  color: white;
+  padding: 32px 0;
+  text-align: center;
+  margin-top: 48px;
+}
+
+.footer-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+.site-footer p {
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.footer-links {
+  font-size: 0.85rem;
+}
+
+.footer-links a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+/* ── Responsive ────────────────────────────────── */
+@media (max-width: 760px) {
+  .header-wrap {
+    padding: 8px 0;
+  }
+
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--surface);
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .site-nav.open {
+    display: flex;
+  }
+
+  .menu-btn {
+    display: flex;
+  }
+}
+
+/* ── API Testing Page Styles ─────────────────────── */
+.api-testing-section {
+  padding: 48px 0;
+  background: var(--bg);
+  min-height: calc(100vh - 200px);
+}
+
+.api-testing-main-grid {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+/* ── Sidebar ───────────────────────────────────── */
+.api-testing-sidebar {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 100px;
+  animation: slideInUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.api-testing-sidebar h3 {
+  font-family: "Manrope", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--brand);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0 0 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--line);
+}
+
+.api-testing-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.api-testing-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.api-testing-list li:hover {
+  background: rgba(30, 44, 125, 0.08);
+}
+
+.api-testing-list li span:first-child {
+  font-size: 0.85rem;
+  color: var(--ink);
+  flex: 1;
+  font-weight: 500;
+}
+
+.post-btn-group {
+  display: flex;
+  gap: 6px;
+}
+
+.post-btn {
+  padding: 4px 10px;
+  font-size: 0.7rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.2s ease;
+}
+
+.post-btn-post {
+  background: #3b82f6;
+  color: white;
+}
+
+.post-btn-verify {
+  background: #10b981;
+  color: white;
+}
+
+.post-btn-ocr {
+  background: #f59e0b;
+  color: white;
+}
+
+.post-btn:hover {
+  transform: scale(1.05);
+}
+
+/* ── Content ───────────────────────────────────── */
+.api-testing-content {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.api-testing-panel {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 36px;
+  box-shadow: var(--shadow);
+  animation: slideInUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.api-form-panel {
+  animation-delay: 0s;
+}
+
+.api-results-panel {
+  animation-delay: 0.1s;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.api-testing-panel-title {
+  font-family: "Manrope", sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--brand);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0 0 24px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--line);
+}
+
+.api-details-name {
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+  font-size: 1.4rem;
+  color: var(--ink);
+}
+
+.api-details-description {
+  margin: 12px 0 20px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.api-details-specs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding-top: 8px;
+}
+
+.api-detail-item {
+  background: rgba(239, 241, 247, 0.5);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.api-detail-item label {
+  display: block;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--brand);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.api-detail-value {
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+
+.path-value {
+  font-family: "Monaco", "Courier New", monospace;
+  font-size: 0.9rem;
+  color: var(--brand);
+  word-break: break-all;
+}
+
+/* ── Testing Form ──────────────────────────────── */
+.api-testing-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-family: "Manrope", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
+}
+
+.api-select,
+.api-input {
+  padding: 12px 14px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: white;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.api-select:focus,
+.api-input:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(30, 44, 125, 0.1);
+}
+
+.api-input.input-error {
+  border-color: #d93a3a;
+  box-shadow: 0 0 0 3px rgba(217, 58, 58, 0.1);
+}
+
+.api-select option {
+  color: var(--ink);
+  background: white;
+}
+
+.form-hint {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.api-submit-btn {
+  padding: 14px 24px;
+  background: linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  margin-top: 8px;
+}
+
+.api-submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(30, 44, 125, 0.25);
+}
+
+.api-submit-btn:active {
+  transform: translateY(0);
+}
+
+.api-form-dashboard-link {
+  display: inline-block;
+  margin-top: 4px;
+  color: var(--brand);
+  font-family: "Manrope", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.api-form-dashboard-link:hover {
+  text-decoration: underline;
+}
+
+/* ── Response Details ──────────────────────────── */
+.api-testing-response {
+  margin-bottom: 24px;
+  padding-bottom: 24px;
+  border-bottom: 2px solid var(--line);
+}
+
+.api-status-success {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 12px 16px;
+  background: rgba(34, 197, 94, 0.08);
+  border-left: 4px solid #22c55e;
+  border-radius: 8px;
+}
+
+.api-status-icon {
+  font-size: 1.4rem;
+  color: #22c55e;
+  font-weight: 700;
+}
+
+.api-status-text {
+  font-family: "Manrope", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #22c55e;
+}
+
+.api-response-details {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.api-response-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  background: rgba(239, 241, 247, 0.5);
+  border-radius: 8px;
+}
+
+.api-response-row label {
+  font-family: "Manrope", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--brand);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.api-status-code {
+  font-family: "Monaco", "Courier New", monospace;
+  font-size: 0.95rem;
+  background: #22c55e;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+/* ── Response Body ─────────────────────────────── */
+.api-response-body {
+  border-top: 2px solid var(--line);
+  padding-top: 24px;
+  margin-bottom: 24px;
+}
+
+.api-response-title {
+  font-family: "Manrope", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 12px;
+}
+
+#responseBodyPrePage {
+  background: #1e1e1e;
+  color: #d4d4d4;
+  padding: 16px;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-family: "Monaco", "Courier New", monospace;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+#responseBodyPrePage code {
+  color: #d4d4d4;
+}
+
+.api-action-back-btn {
+  padding: 12px 20px;
+  background: var(--surface);
+  color: var(--brand);
+  border: 2px solid var(--brand);
+  border-radius: 10px;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.api-action-back-btn:hover {
+  background: rgba(30, 44, 125, 0.08);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(30, 44, 125, 0.15);
+}
+
+.api-results-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.api-action-dashboard-btn {
+  padding: 12px 20px;
+  background: linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 100%);
+  color: white;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.api-action-dashboard-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(30, 44, 125, 0.2);
+}
+
+/* ── Responsive ────────────────────────────────── */
+@media (max-width: 1080px) {
+  .api-testing-main-grid {
+    grid-template-columns: 280px 1fr;
+    gap: 24px;
+  }
+
+  .api-testing-panel {
+    padding: 28px;
+  }
+
+  .api-testing-panel-title {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .api-testing-main-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .api-testing-sidebar {
+    position: relative;
+    top: 0;
+    padding: 20px;
+  }
+
+  .api-testing-panel {
+    padding: 24px;
+  }
+
+  .api-response-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .api-details-specs {
+    grid-template-columns: 1fr;
+  }
+
+  .api-response-row label {
+    margin-bottom: 4px;
+  }
+
+  #responseBodyPrePage {
+    font-size: 0.8rem;
+    padding: 12px;
+  }
+
+  .api-select,
+  .api-input {
+    padding: 11px 12px;
+    font-size: 0.9rem;
+  }
+
+  .api-submit-btn {
+    padding: 12px 20px;
+    font-size: 0.9rem;
+  }
+}
+

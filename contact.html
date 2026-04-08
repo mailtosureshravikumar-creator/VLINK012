@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Us | Vlink</title>
+    <meta
+      name="description"
+      content="Contact Vlink to schedule a demo and discuss verification API integration for your business workflows."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="contact.css" />
+  </head>
+  <body>
+    <div class="page-bg" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="top-strip">
+        <div class="container top-strip-inner">
+          <p>Secure API Platform</p>
+          <p>Email: support@vlinknow.com</p>
+        </div>
+      </div>
+      <div class="container nav-wrap">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">V</span>
+          <span class="brand-name">Vlink</span>
+        </a>
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="nav" id="siteNav">
+          <a href="index.html">Home</a>
+          <div class="nav-item has-dropdown" id="apiDropdown">
+            <a href="marketplace.html" class="dropdown-trigger" aria-expanded="false">API Marketplace</a>
+            <ul class="dropdown-menu" aria-label="API Marketplace list">
+              <li><a href="marketplace.html">API Marketplace Overview</a></li>
+              <li><a href="marketplace.html#pan-gst-link-verification">PAN-GST Link Verification</a></li>
+              <li><a href="marketplace.html#gst-number-search">GST Number Search</a></li>
+              <li><a href="marketplace.html#email-verification">Email Verification</a></li>
+              <li><a href="marketplace.html#name-similarity-match">Name Similarity Match</a></li>
+              <li><a href="marketplace.html#pan-verification">PAN Verification</a></li>
+              <li><a href="marketplace.html#company-name-search">Company Name Search</a></li>
+              <li><a href="marketplace.html#pan-ocr">PAN OCR</a></li>
+              <li><a href="marketplace.html#aadhaar-ocr">Aadhaar OCR</a></li>
+              <li><a href="marketplace.html#udyam-ocr">Udyam OCR</a></li>
+              <li><a href="marketplace.html#gst-certificate-ocr">GST Certificate OCR</a></li>
+            </ul>
+          </div>
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact Us</a>
+          <a class="btn btn-small" href="login.html">Login</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-shell">
+        <div class="container hero">
+          <div class="hero-copy reveal">
+            <p class="eyebrow">Contact Us</p>
+            <h1>Discuss your verification requirements with our solutions team.</h1>
+            <p>
+              Tell us your onboarding, KYC, or compliance workflow. We will help
+              you evaluate the right API stack and implementation path.
+            </p>
+          </div>
+          <aside class="hero-panel reveal">
+            <img
+              src="https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&w=900&q=80"
+              alt="Customer support and solution consultation"
+            />
+            <div class="hero-panel-badge">24/7 Support | Demo access available</div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section container">
+        <div class="contact-grid">
+          <article class="card reveal contact-card">
+            <h3>Contact Information</h3>
+            <p><strong>Email:</strong> support@vlinknow.com</p>
+            <p><strong>Phone:</strong> +91 98765 43210</p>
+            <p><strong>Business Hours:</strong> Mon-Sat, 9:00 AM - 7:00 PM</p>
+          </article>
+
+          <article class="card reveal">
+            <h3>Request a Demo</h3>
+            <form class="contact-form" action="#" method="post">
+              <label for="name">Full Name</label>
+              <input id="name" name="name" type="text" placeholder="Enter your name" required />
+
+              <label for="email">Work Email</label>
+              <input id="email" name="email" type="email" placeholder="name@company.com" required />
+
+              <label for="company">Company Name</label>
+              <input id="company" name="company" type="text" placeholder="Your organization" required />
+
+              <label for="message">Requirement</label>
+              <textarea id="message" name="message" rows="4" placeholder="Share your API use case" required></textarea>
+
+              <button class="btn" type="submit">Submit Request</button>
+            </form>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-wrap">
+        <p>&copy; 2026 Isys Technologies. All rights reserved.</p>
+        <p class="footer-links">Products | FAQ | Privacy Policy | Terms and Conditions</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
